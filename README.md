@@ -2,7 +2,7 @@
 
 A lightweight, offline-first language translation and learning application built entirely with **Vanilla JavaScript**.
 
-Designed for low-powered devices, remote areas with limited internet connectivity, and families who prefer screen-based learning without internet access.
+Designed for low-powered devices, remote areas with limited internet connectivity, and families who prefer educational tools that don't require internet access.
 
 ## About the Project
 
@@ -12,11 +12,13 @@ The goal is to make language translation and learning accessible without requiri
 
 The application runs entirely on the client side. Its pages and required resources can be made available offline, allowing users to continue using it without an internet connection.
 
-It can also be useful for parents who want their children to use educational digital tools while staying away from internet access, online distractions, and unnecessary exposure to online content.
+It can also be useful for parents who want their children to use educational digital tools without requiring internet access or exposing them to online distractions and unnecessary online content.
+
+The application does not require user accounts or persistent data storage. It simply processes the input and provides the result.
 
 The codebase was initially developed through vibe coding. As a result, some functions may be difficult to understand or manually review.
 
-We welcome contributors who want to improve documentation, add meaningful comments, simplify complicated functions, and increase translation accuracy.
+Community contributions are particularly welcome to improve documentation, add meaningful comments, simplify complicated functions, and increase translation accuracy.
 
 ## Why This Project?
 
@@ -41,6 +43,8 @@ This application aims to serve:
 - **No Dependencies:** No external libraries, frameworks, or runtime packages.
 - **No Network Requests:** No external APIs, CDNs, remote scripts, or runtime downloads.
 - **No WebAssembly:** WASM modules and binaries are not permitted.
+- **No Browser Storage:** No localStorage, sessionStorage, IndexedDB, cookies, or other persistent browser storage mechanisms.
+- **Stateless Application:** No accounts, user profiles, tracking, or persistent user data storage.
 - **Self-Contained:** Downloading the complete source code and required local assets should be sufficient to run the application. No additional runtime resources should need to be downloaded.
 - **Rule-Based Translation:** Translation logic is maintained within the codebase.
 - **Beginner-Friendly:** Code should remain understandable and approachable for new contributors.
@@ -57,7 +61,9 @@ Contributors are welcome to work on:
 6. **Testing:** Identify incorrect translations and contribute test cases.
 7. **Language Learning:** Improve learning-related functionality and explanations.
 
-Documentation and code comments are particularly valuable contributions. Even if you cannot improve the translation algorithm, helping others understand the existing implementation is a meaningful contribution.
+Documentation and code comments are particularly valuable contributions.
+
+Even if you cannot improve the translation algorithm, helping others understand the existing implementation is a meaningful contribution.
 
 ## About Vibe Coding
 
@@ -67,7 +73,7 @@ Contributions are welcome regardless of whether the code is written manually, AI
 
 We do not believe code should be judged by how it was written, but by how well it works and how easy it is to understand and maintain.
 
-Vibe-coded pull requests will not be restricted simply because they are AI-generated.
+**Vibe-coded pull requests will not be restricted simply because they are AI-generated.**
 
 However, contributions should:
 
@@ -98,7 +104,7 @@ A change that makes parsing slightly more computationally expensive may still be
 
 ## Technical Restrictions
 
-To maintain the project's lightweight and offline-first architecture, the following restrictions apply:
+To maintain the project's lightweight, offline-first, and self-contained architecture, the following restrictions apply:
 
 | Allowed | Not Allowed |
 |---|---|
@@ -106,23 +112,55 @@ To maintain the project's lightweight and offline-first architecture, the follow
 | Local HTML and CSS | External CDNs |
 | Local assets | Remote assets |
 | Browser APIs | External APIs |
-| Local storage | Remote databases |
-| Service workers | Runtime downloads |
-| Local JSON data | External data services |
+| In-memory JavaScript variables | Persistent browser storage |
 | Pure JavaScript algorithms | WebAssembly |
-| Offline caching | Network-dependent functionality |
+| Local resources | Runtime downloads |
+| Stateless functionality | User accounts or tracking |
+| Offline-compatible pages | Network-dependent functionality |
 
-All application logic must remain in Vanilla JavaScript.
+### Storage Policy
 
-Downloading the repository and its required local resources must be sufficient to run the application. No additional runtime downloads should be necessary.
+The application does not need to remember user activity or preferences.
+
+Therefore, persistent browser storage is not permitted.
+
+Do not use:
+
+- localStorage
+- sessionStorage
+- IndexedDB
+- Cookies
+- Cache Storage for application data
+- Other persistent browser storage mechanisms
+
+Temporary in-memory JavaScript variables are perfectly fine for processing input, maintaining temporary application state, and displaying results.
+
+Data should be discarded when it is no longer needed.
+
+### Network Policy
+
+The application must not depend on an internet connection for its core functionality.
+
+Do not introduce:
+
+- External APIs.
+- Remote JavaScript or CSS.
+- CDN dependencies.
+- Runtime downloads.
+- Remote databases.
+- External translation services.
+- Network-dependent AI services.
+
+Downloading the repository and its required local resources must be sufficient to run the application.
 
 ## Contribution Guidelines
 
 - Beginners are welcome.
 - Focus on readability and maintainability.
-- Preserve the existing architecture.
+- Preserve the existing Vanilla JavaScript architecture.
 - Do not introduce external dependencies, frameworks, APIs, or network requests.
 - Do not introduce WebAssembly or downloaded runtime binaries.
+- Do not introduce persistent browser storage.
 - Keep offline functionality intact.
 - Prioritize translation accuracy over unnecessary execution-speed optimization.
 - Explain significant changes in pull requests.
@@ -153,6 +191,8 @@ No installation, package manager, or build process is required.
 
 For offline usage, ensure the required pages and assets are available locally or have been cached beforehand.
 
+The application should not require additional downloads or internet access to perform translation and learning tasks.
+
 ## License
 
 See the repository's LICENSE file for usage and contribution permissions.
@@ -164,13 +204,14 @@ See the repository's LICENSE file for usage and contribution permissions.
 You don't need to be an expert linguist or experienced JavaScript developer to contribute.
 
 You can:
+
 - Explain a complicated function.
 - Add comments to an undocumented section.
 - Fix an incorrect translation.
 - Improve a grammatical rule.
 - Suggest a better parsing approach.
 - Make the code easier for beginners to understand.
+- Add test cases for difficult sentences.
 
 **Even a small contribution can help make language learning more accessible to people around the world.**
 
-Let's break language barriers, not hardware or internet barriers!
