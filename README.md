@@ -2,7 +2,7 @@
 
 A lightweight, offline-first language translation and learning application built entirely with **Vanilla JavaScript**.
 
-Designed especially for people using low-powered devices or living in remote areas with limited or unreliable internet connectivity.
+Designed for low-powered devices, remote areas with limited internet connectivity, and families who prefer screen-based learning without internet access.
 
 ## About the Project
 
@@ -10,15 +10,31 @@ This project uses a rule-based translation approach instead of relying on extern
 
 The goal is to make language translation and learning accessible without requiring powerful hardware, continuous internet connectivity, or complicated installations.
 
-The application runs entirely on the client side. Its pages and required resources can be made available offline, allowing users to continue using the application without an internet connection.
+The application runs entirely on the client side. Its pages and required resources can be made available offline, allowing users to continue using it without an internet connection.
+
+It can also be useful for parents who want their children to use educational digital tools while staying away from internet access, online distractions, and unnecessary exposure to online content.
 
 The codebase was initially developed through vibe coding. As a result, some functions may be difficult to understand or manually review.
 
 We welcome contributors who want to improve documentation, add meaningful comments, simplify complicated functions, and increase translation accuracy.
 
+## Why This Project?
+
+We believe language learning should not depend on internet availability, expensive devices, or online services.
+
+This application aims to serve:
+
+- Students learning new languages.
+- People living in remote areas with limited connectivity.
+- Users with low-powered devices.
+- Schools and educational environments with limited internet access.
+- Parents who want their children to use educational applications without internet connectivity.
+- Anyone who prefers offline tools over internet-dependent applications.
+
 ## Core Principles
 
-- **Offline-First:** The application should work without an internet connection.
+- **Offline-First:** The application works without an internet connection.
+- **Child-Friendly Offline Learning:** Parents can provide an educational tool without requiring children to access the internet.
 - **Lightweight:** Designed for low-powered devices and limited hardware resources.
 - **100% Client-Side:** All application logic runs directly in the browser.
 - **Vanilla JavaScript:** The entire application logic must remain in Vanilla JavaScript.
@@ -119,8 +135,9 @@ Our priorities are:
 1. **Accuracy:** Translation and parsing should produce meaningful and grammatically correct results.
 2. **Readability:** Contributors should be able to understand and modify the code.
 3. **Accessibility:** The application should work on low-powered devices and in areas with limited connectivity.
-4. **Simplicity:** Prefer understandable implementations over unnecessarily complicated architecture.
-5. **Maintainability:** Make future improvements easier for everyone.
+4. **Privacy and Offline Availability:** Users should not need to connect to the internet to use core learning and translation features.
+5. **Simplicity:** Prefer understandable implementations over unnecessarily complicated architecture.
+6. **Maintainability:** Make future improvements easier for everyone.
 
 A simple function that contributors can understand and improve is preferred over an unnecessarily complex implementation.
 
