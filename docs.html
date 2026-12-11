@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BhashaLab — How to Learn &amp; Translate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="scrollable-page">
+  <div class="app-shell docs-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">BL</span>
+        <h1>BhashaLab Guide</h1>
+      </div>
+
+      <div class="topbar-right">
+        <a href="index.html" class="subtle-btn accent" style="text-decoration:none;">Back to App</a>
+      </div>
+    </header>
+
+    <main class="docs-flow">
+      <!-- SECTION 1: TRANSLATOR -->
+      <section class="docs-card">
+        <h2>1. How to Use BhashaLab as a Translator</h2>
+        <p>
+          <strong>Translate Mode</strong> is the default screen. It converts sentences back and forth between <strong>English</strong> and <strong>Hindi</strong>, accepting Devanagari script as well as Romanized ASCII Hindi, and outputs Hindi in both ASCII and Devanagari Unicode.
+        </p>
+        <ul>
+          <li><strong>Step 1 — Type in any script:</strong> Enter English (<code>I am going to school</code>), Devanagari Hindi (<code>मैं जा रहा हु</code>), or Romanized Hindi (<code>main school ja raha hoon</code>). Language detection runs automatically by default.</li>
+          <li><strong>Step 2 — Automatic cleanup before translation:</strong> With <em>Normalization</em> and <em>Auto-Correct</em> turned ON in the top-right <strong>&#9776; menu</strong>, BhashaLab converts Devanagari to ASCII and fixes minor spelling or grammar errors before translating.</li>
+          <li><strong>Step 3 — Swap to double-check meaning:</strong> Click <strong>Options &rarr; Swap Translation to Input</strong> to translate the result back into your starting language and verify that the meaning stayed clear.</li>
+        </ul>
+        <div class="tip-callout">
+          <strong>Designed for low-spec devices:</strong> Instead of heavy cloud models, BhashaLab uses compact deterministic rules and a deduplicated bilingual lexicon so it opens and runs smoothly inside a single browser tab even on older or low-grade machines.
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN ENGLISH -->
+      <section class="docs-card">
+        <h2>2. How to Learn English with BhashaLab</h2>
+        <p>
+          Switch to <strong>Learn</strong> at the top of the app and click <strong>Analyze</strong>. Scroll down the page to inspect every mistake and see how each word behaves in your sentence.
+        </p>
+        <ul>
+          <li><strong>Practice Verb Tenses &amp; Forms (V1&ndash;V5):</strong> Write sentences with modals (<code>will</code>, <code>can</code>, <code>should</code>), helpers (<code>do</code>, <code>does</code>, <code>did</code>, <code>have</code>, <code>has</code>), or continuous actions (<code>am/is/are + -ing</code>). Check the <em>Word-by-Word Breakdown</em> table to see all 5 forms of every verb you used.</li>
+          <li><strong>Master Apostrophes &amp; Confusable Words:</strong> Test tricky pairs such as <code>its</code> vs <code>it's</code>, <code>your</code> vs <code>you're</code>, and <code>their</code> vs <code>there</code> vs <code>they're</code>.</li>
+          <li><strong>Connect Ideas with Linking Words:</strong> Practice connectors like <code>however</code>, <code>although</code>, <code>because</code>, and <code>therefore</code>. BhashaLab flags missing commas after introductory connectors and removes redundant pairs like <code>Although ..., but ...</code>.</li>
+          <li><strong>Active Self-Testing Routine:</strong> Open the <strong>&#9776; menu</strong> and switch <em>Auto-Correct</em> OFF. Type a sentence, read the <em>Mistakes Found</em> card, try correcting your own draft, and then use <strong>Options &rarr; Replace Input with Corrected Text</strong> to compare.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 3: LEARN HINDI -->
+      <section class="docs-card">
+        <h2>3. How to Learn Hindi with BhashaLab</h2>
+        <p>
+          Whether you read Devanagari Unicode or type Hindi using English letters (ASCII), BhashaLab helps you build accurate Hindi sentences and understand how Hindi word order differs from English.
+        </p>
+        <ul>
+          <li><strong>Subject &amp; Verb Ending Agreement:</strong> In Hindi, the ending auxiliary changes with the speaker: practice <code>main ... hoon</code> (I), <code>tum ... ho</code> (you), and <code>hum / aap / ve ... hain</code> (we / you formal / they).</li>
+          <li><strong>Gender &amp; Number Participles:</strong> Change a subject from masculine (<code>ladka</code> — boy) to feminine (<code>ladki</code> — girl) in Learn Mode to see how participles adjust automatically (<code>padhta hai</code> &rarr; <code>padhti hai</code>, <code>ja raha hai</code> &rarr; <code>ja rahi hai</code>).</li>
+          <li><strong>Pronoun + Postposition Contractions:</strong> Learn everyday Hindi forms such as <code>main + ko &rarr; mujhe</code> (to me) and <code>main + ka &rarr; mera</code> (my).</li>
+          <li><strong>Compare English SVO vs Hindi SOV Word Order:</strong> Translate English sentences in Translate Mode to see how English prepositions (<code>in the room</code>) flip into Hindi postpositions (<code>kamre mein</code>) and how Hindi places verb stacks at the end of the sentence.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 4: HONEST LIMITS & BEST PRACTICES -->
+      <section class="docs-card">
+        <h2>4. Known Limitations &amp; Tips for Best Results</h2>
+        <p>
+          Because BhashaLab relies on lightweight rule-based grammar rather than a large AI model, it stays fast and private on any device, though it <strong>can occasionally make mistakes</strong>. Keep these tips in mind while practicing:
+        </p>
+        <ul>
+          <li><strong>Write one clear sentence at a time:</strong> Separate distinct ideas with a period (<code>.</code>) or comma (<code>,</code>). Long run-on sentences without punctuation can confuse subject and verb detection.</li>
+          <li><strong>Use standard everyday phrasing:</strong> Poetic word order, regional slang, or heavy idioms may not translate accurately.</li>
+          <li><strong>Watch uncommon proper names:</strong> Unfamiliar names of people or places may occasionally be adjusted by spellcheck if they are one letter away from a common dictionary word.</li>
+          <li><strong>Learn from the breakdown, not just one output:</strong> Use the <em>Mistakes Found</em>, <em>Word-by-Word Breakdown</em>, and <em>Grammar Study Notes</em> cards together to understand the rule behind each correction.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+
