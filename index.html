@@ -1,0 +1,271 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BhashaLab — Translator &amp; Language Learning Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Strict Single-Row Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">BL</span>
+        <h1>BhashaLab</h1>
+      </div>
+
+      <div class="topbar-right">
+        <div class="mode-tabs" role="tablist" aria-label="Modes">
+          <button type="button" id="tabTranslate" class="mode-tab active" role="tab" aria-selected="true" onclick="BhashaLabUI.setMode('translate')">
+            Translate
+          </button>
+          <button type="button" id="tabLearn" class="mode-tab" role="tab" aria-selected="false" onclick="BhashaLabUI.setMode('learn')">
+            Learn
+          </button>
+        </div>
+
+        <button type="button" class="hamburger-btn" aria-label="Open settings and menu" onclick="OverlayUI.open('menuOverlay')">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Single-Line Quick Practice Strip -->
+    <div class="quick-bar" aria-label="Quick Practice Examples">
+      <span class="quick-label">Try:</span>
+      <button type="button" onclick="BhashaLabUI.loadSample('hi_going')">मैं जा रहा हु</button>
+      <button type="button" onclick="BhashaLabUI.loadSample('en_tense')">EN Tenses</button>
+      <button type="button" onclick="BhashaLabUI.loadSample('en_apostrophe')">Apostrophes</button>
+      <button type="button" onclick="BhashaLabUI.loadSample('en_linkers')">SVA &amp; Linkers</button>
+      <button type="button" onclick="BhashaLabUI.loadSample('hi_ascii')">HI ASCII</button>
+    </div>
+
+    <!-- TRANSLATE MODE (DEFAULT — SINGLE VIEWPORT, ZERO SCROLL) -->
+    <main id="translateView" class="workspace">
+      <div class="translate-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <span id="translateSourceLabel">Source (Auto-Detect)</span>
+            <button type="button" class="subtle-btn" onclick="OverlayUI.open('translateActionsOverlay')">Options</button>
+          </div>
+          <textarea id="inputText" placeholder="Type English, Romanized Hindi, or Devanagari..."></textarea>
+          <div class="pane-foot">
+            <span id="translateNote" class="muted-note"></span>
+            <button type="button" class="primary" onclick="BhashaLabUI.run()">Translate</button>
+          </div>
+        </div>
+
+        <div class="pane output-pane">
+          <div class="pane-head">
+            <span id="translateTargetLabel">Translation</span>
+            <button type="button" id="inspectInLearnBtn" class="subtle-btn accent" style="display:none;" onclick="BhashaLabUI.setMode('learn')">
+              See Mistakes
+            </button>
+          </div>
+          <div id="translateOutput" class="translate-result placeholder">Translation appears here...</div>
+          <div class="pane-foot">
+            <span id="translateMeta" class="muted-note"></span>
+            <button type="button" class="subtle-btn" onclick="BhashaLabUI.copyTranslation()">Copy</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- LEARN / ANALYSE MODE (ALL INFO SHOWN INLINE ON PAGE WITH VERTICAL SCROLL) -->
+    <section id="learnView" class="workspace learn-workspace" style="display: none;">
+      <div class="learn-top-pane">
+        <textarea id="learnInputText" placeholder="Type a sentence in English or Hindi to check spelling, grammar, tenses, and word roles..."></textarea>
+        <div class="pane-foot">
+          <button type="button" class="subtle-btn" onclick="OverlayUI.open('learnActionsOverlay')">Options</button>
+          <button type="button" class="primary" onclick="BhashaLabUI.run()">Analyze</button>
+        </div>
+      </div>
+
+      <div id="learnResults" class="learn-summary" style="display: none;">
+        <!-- 1. Summary Metrics -->
+        <div class="metrics-strip" id="learnMetrics"></div>
+
+        <!-- 2. Corrected Sentence & Mistakes Found -->
+        <div class="learn-main-grid">
+          <div class="compact-card">
+            <div class="card-head">
+              <span id="learnCorrectedTitle">Corrected Sentence</span>
+              <span id="learnLangBadge" class="badge badge-info"></span>
+            </div>
+            <div class="compact-box corrected-text" id="learnCorrectedOutput"></div>
+          </div>
+
+          <div class="compact-card">
+            <div class="card-head">
+              <span>Mistakes Found</span>
+              <span id="learnIssueBadge" class="badge badge-info"></span>
+            </div>
+            <div class="compact-box" id="learnErrorsOutput"></div>
+          </div>
+        </div>
+
+        <!-- 3. Normalized Input & Translation Reference -->
+        <div class="learn-main-grid">
+          <div class="compact-card">
+            <div class="card-head">
+              <span>Normalized Input (ASCII)</span>
+            </div>
+            <div class="compact-box" id="learnAsciiOutput"></div>
+          </div>
+
+          <div class="compact-card">
+            <div class="card-head">
+              <span>Translation Reference</span>
+            </div>
+            <div class="compact-box" id="learnTranslationRef"></div>
+          </div>
+        </div>
+
+        <!-- 4. Detected Tenses & Linking Words -->
+        <div class="learn-main-grid">
+          <div class="compact-card">
+            <div class="card-head">
+              <span>Detected Tenses &amp; Sentence Structure</span>
+            </div>
+            <div class="compact-box">
+              <div id="learnTensesOutput" class="chip-row"></div>
+            </div>
+          </div>
+
+          <div class="compact-card">
+            <div class="card-head">
+              <span>Linking Words &amp; Connectors</span>
+            </div>
+            <div class="compact-box">
+              <div id="learnLinkingOutput" class="chip-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Word-by-Word Breakdown Table -->
+        <div class="compact-card">
+          <div class="card-head">
+            <span>Word-by-Word Breakdown (Roles, Bilingual Pairs &amp; Verb Forms)</span>
+          </div>
+          <div class="table-wrap" id="learnTokenTable"></div>
+        </div>
+
+        <!-- 6. Grammar Study Notes -->
+        <div class="compact-card">
+          <div class="card-head">
+            <span>Grammar Study Notes</span>
+          </div>
+          <div class="compact-box" id="learnTipsOutput"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- OVERLAY 1: HAMBURGER MENU (SETTINGS & DOCS LINK) -->
+  <div id="menuOverlay" class="overlay-backdrop" onclick="OverlayUI.backdropClose(event, 'menuOverlay')">
+    <div class="drawer-panel" role="dialog" aria-label="Settings and Menu">
+      <div class="overlay-head">
+        <strong>BhashaLab Settings</strong>
+        <button type="button" class="subtle-btn" onclick="OverlayUI.close('menuOverlay')">Done</button>
+      </div>
+
+      <div class="menu-section">
+        <label for="langSelect" class="menu-label">Input Language</label>
+        <select id="langSelect" class="full-select" onchange="BhashaLabUI.onOptionChange()">
+          <option value="auto" selected>Auto-Detect (Default)</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi (Devanagari / ASCII)</option>
+        </select>
+      </div>
+
+      <div class="menu-section">
+        <label class="yt-toggle">
+          <input type="checkbox" id="normalizeToggle" checked onchange="BhashaLabUI.onOptionChange()" />
+          <span class="yt-switch" aria-hidden="true"></span>
+          <span class="yt-label">Normalization (Devanagari &rarr; ASCII)</span>
+        </label>
+
+        <label class="yt-toggle">
+          <input type="checkbox" id="autocorrectToggle" checked onchange="BhashaLabUI.onOptionChange()" />
+          <span class="yt-switch" aria-hidden="true"></span>
+          <span class="yt-label">Auto-Correct (Spelling &amp; Grammar)</span>
+        </label>
+      </div>
+
+      <div class="menu-section menu-footer">
+        <a href="docs.html" class="docs-btn">Open Learner &amp; Translator Guide</a>
+        <span id="dbStats" class="stats-note">Loading...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY 2: TRANSLATE OPTIONS -->
+  <div id="translateActionsOverlay" class="overlay-backdrop" onclick="OverlayUI.backdropClose(event, 'translateActionsOverlay')">
+    <div class="modal-panel small-modal" role="dialog" aria-label="Translate Options">
+      <div class="overlay-head">
+        <strong>Translate Options</strong>
+        <button type="button" class="subtle-btn" onclick="OverlayUI.close('translateActionsOverlay')">Done</button>
+      </div>
+      <div class="action-stack">
+        <button type="button" onclick="BhashaLabUI.swapTranslation(); OverlayUI.close('translateActionsOverlay')">Swap Translation to Input</button>
+        <button type="button" onclick="BhashaLabUI.copyTranslation(); OverlayUI.close('translateActionsOverlay')">Copy Translated Output</button>
+        <button type="button" onclick="BhashaLabUI.clearAll(); OverlayUI.close('translateActionsOverlay')">Clear Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY 3: LEARN EDITOR OPTIONS -->
+  <div id="learnActionsOverlay" class="overlay-backdrop" onclick="OverlayUI.backdropClose(event, 'learnActionsOverlay')">
+    <div class="modal-panel small-modal" role="dialog" aria-label="Learn Options">
+      <div class="overlay-head">
+        <strong>Editor Options</strong>
+        <button type="button" class="subtle-btn" onclick="OverlayUI.close('learnActionsOverlay')">Done</button>
+      </div>
+      <div class="action-stack">
+        <button type="button" onclick="BhashaLabUI.applyCorrected(); OverlayUI.close('learnActionsOverlay')">Replace Input with Corrected Text</button>
+        <button type="button" onclick="BhashaLabUI.clearAll(); OverlayUI.close('learnActionsOverlay')">Clear Text</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.OverlayUI = {
+      open: function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      },
+      close: function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      },
+      backdropClose: function (event, id) {
+        if (event.target && event.target.id === id) this.close(id);
+      }
+    };
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var openEls = document.querySelectorAll('.overlay-backdrop.open');
+        for (var i = 0; i < openEls.length; i++) openEls[i].classList.remove('open');
+      }
+    });
+  </script>
+
+  <script src="devanagari.js"></script>
+  <script src="bi1.js"></script>
+  <script src="bi2.js"></script>
+  <script src="bilingual_verbs.js"></script>
+  <script src="bilingual_linkers.js"></script>
+  <script src="lexicon_builder.js"></script>
+  <script src="spellcheck.js"></script>
+  <script src="grammar_english.js"></script>
+  <script src="grammar_hindi.js"></script>
+  <script src="translator.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
